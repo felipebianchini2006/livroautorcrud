@@ -1,0 +1,32 @@
+﻿@model CrudLivroAutor.Models.Livro
+
+@{
+    ViewData["Title"] = "Detalhes do Livro";
+}
+
+<div class="container mt-4">
+    <h1>Detalhes</h1>
+    <div class="card shadow">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Titulo</h4>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">Gênero:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Genero)</dd>
+
+                <dt class="col-sm-3">Ano de Publicação:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.AnoPublicacao)</dd>
+
+                <dt class="col-sm-3">Preço:</dt>
+                <dd class="col-sm-9">R$ @Html.DisplayFor(model => model.Preco)</dd>
+
+                <dt class="col-sm-3">Autor:</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Autor.Nome)</dd>
+            </dl>
+            <div class="mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.LivroId" class="btn btn-warning">Editar</a>
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            </div>
+        </div>
+    </div>
+</div>

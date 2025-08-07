@@ -1,0 +1,53 @@
+﻿@model CrudLivroAutor.Models.Livro
+
+@{
+    ViewData["Title"] = "Cadastrar Livro";
+}
+
+<div class="container mt-4">
+    <h1>Cadastrar Novo Livro</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group mb-3">
+                    <label asp-for="Titulo" class="control-label"></label>
+                    <input asp-for="Titulo" class="form-control" />
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Genero" class="control-label"></label>
+                    <input asp-for="Genero" class="form-control" />
+                    <span asp-validation-for="Genero" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="AnoPublicacao" class="control-label"></label>
+                    <input asp-for="AnoPublicacao" class="form-control" />
+                    <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Preco" class="control-label"></label>
+                    <input asp-for="Preco" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Preco" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="AutorId" class="control-label">Autor</label>
+                    <select asp-for="AutorId" class="form-control" asp-items="ViewBag.AutorId">
+                        <option value="">-- Selecione um Autor --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Cadastrar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
